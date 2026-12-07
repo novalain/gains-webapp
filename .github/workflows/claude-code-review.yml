@@ -2,7 +2,7 @@ name: Claude Code Review
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, reopened]
 
 jobs:
   claude-review:
@@ -19,10 +19,10 @@ jobs:
 
       - uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${ secrets.CLAUDE_CODE_OAUTH_TOKEN }
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           prompt: |
-            REPO: ${ github.repository }
-            PR NUMBER: ${ github.event.pull_request.number }
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
 
             Review this pull request for bugs, regressions, security issues and unnecessary complexity.
             We want the code as simple as possible: flag abstractions, indirection, options or
