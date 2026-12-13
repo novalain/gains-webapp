@@ -11,8 +11,8 @@
   
   <!-- Open Graph meta tags -->
   <meta property="og:site_name" content="Makromat">
-  <meta property="og:title" content="Makromat - Räkna makron, upptäck recept och nå dina mål">
-  <meta property="og:description" content="Sveriges bästa app för makroräkning. Spåra makron, upptäck recept och dela dina favoriter med en community som brinner för träning och hälsa.">
+  <meta property="og:title" content="Makromat – Räkna kalorier och makron snabbt">
+  <meta property="og:description" content="Med Makromat kan du skanna streckkoder, logga mat med AI eller söka i en svensk matdatabas med uppgifter från Livsmedelsverket och Dabas.">
   <meta property="og:image" content="https://makromat.app/images/gainslogo6.png">
   <meta property="og:url" content="https://makromat.app/">
   <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="images/gainslogo6.png">
   
   <!-- iOS Smart App Banner -->
-  <meta name="apple-itunes-app" content="app-id=6737398853">
+  <meta name="apple-itunes-app" content="app-id=6447565445">
 
   <title>Makromat - Makroräknare & Kaloriräknare | Räkna makron och upptäck recept</title>
   
@@ -709,8 +709,8 @@
   <section class="hero">
     <div class="hero-container">
       <div class="hero-content">
-        <h1>Makromat</h1>
-        <p data-i18n="heroSubtitle">Räkna makron, upptäck recept och dela dina favoriter med en community som brinner för träning och hälsa</p>
+        <h1>Räkna kalorier och makron snabbt</h1>
+        <p data-i18n="heroSubtitle">Med Makromat kan du skanna streckkoder, logga mat med AI eller söka i en svensk matdatabas med uppgifter från Livsmedelsverket och Dabas.</p>
         <a href="https://apps.apple.com/se/app/makromat-proteinr%C3%A4knare/id6447565445" class="hero-cta" target="_blank" rel="noopener" data-i18n="download">Ladda ner</a>
       </div>
       <div class="hero-phone">
@@ -851,8 +851,8 @@
       sv: {
         _title: 'Makromat - Makroräknare & Kaloriräknare | Räkna makron och upptäck recept',
         _metaDesc: 'Makromat - Sveriges bästa app för makroräkning och kaloriräkning. Spåra protein, kolhydrater och fett, upptäck recept och nå dina träningsmål. Gratis att ladda ner!',
-        _ogTitle: 'Makromat - Räkna makron, upptäck recept och nå dina mål',
-        _ogDesc: 'Sveriges bästa app för makroräkning. Spåra makron, upptäck recept och dela dina favoriter med en community som brinner för träning och hälsa.',
+        _ogTitle: 'Makromat – Räkna kalorier och makron snabbt',
+        _ogDesc: 'Med Makromat kan du skanna streckkoder, logga mat med AI eller söka i en svensk matdatabas med uppgifter från Livsmedelsverket och Dabas.',
         _twitterDesc: 'Sveriges bästa app för makroräkning. Spåra makron, upptäck recept och dela med community.',
         _ogLocale: 'sv_SE',
         navAbout: 'Om appen',
@@ -860,7 +860,8 @@
         navRecipes: 'Recept',
         navCalculator: 'Kaloriräknare',
         download: 'Ladda ner',
-        heroSubtitle: 'Räkna makron, upptäck recept och dela dina favoriter med en community som brinner för träning och hälsa',
+        heroTitle: 'Räkna kalorier och makron snabbt',
+        heroSubtitle: 'Med Makromat kan du skanna streckkoder, logga mat med AI eller söka i en svensk matdatabas med uppgifter från Livsmedelsverket och Dabas.',
         featuresTitle: 'Funktioner',
         feature1Title: 'Enkel makroräkning',
         feature1Desc: 'Tracka med bild, text, databas, streckkod eller manuellt',
@@ -990,6 +991,7 @@
       var t = translations[lang];
       document.documentElement.lang = lang;
       document.title = t._title;
+      document.querySelector('.hero h1').textContent = t.heroTitle || 'Makromat';
       document.querySelector('meta[name="description"]').content = t._metaDesc;
       document.querySelector('meta[property="og:title"]').content = t._ogTitle;
       document.querySelector('meta[property="og:description"]').content = t._ogDesc;

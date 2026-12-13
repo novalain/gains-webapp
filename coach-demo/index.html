@@ -694,7 +694,7 @@ textarea:focus{outline:none;border-color:#9DB77C;background:#fff;box-shadow:0 0 
         <h1 id="hello">God morgon, Anna</h1>
         <p id="todayLine">Översikt över dina klienter idag</p>
       </div>
-      <span class="live-chip"><span class="pulse" aria-hidden="true"></span>Live från klienternas appar</span>
+      <span class="live-chip"><span class="pulse" aria-hidden="true"></span>Simulerad synk från klienterna</span>
     </div>
 
     <div class="kpis" aria-live="polite">
@@ -767,7 +767,7 @@ textarea:focus{outline:none;border-color:#9DB77C;background:#fff;box-shadow:0 0 
           </section>
 
           <section class="card panel" aria-labelledby="feedH">
-            <div class="card-head"><h3 id="feedH">Live-logg idag</h3><span class="live-chip" style="height:26px;font-size:12px"><span class="pulse" aria-hidden="true"></span>Live</span></div>
+            <div class="card-head"><h3 id="feedH">Dagens logg</h3><span class="live-chip" style="height:26px;font-size:12px"><span class="pulse" aria-hidden="true"></span><span id="feedState">Demo</span></span></div>
             <ul class="feed" id="feed" aria-live="polite"></ul>
             <div class="totals" id="feedTotals"></div>
           </section>
@@ -775,7 +775,7 @@ textarea:focus{outline:none;border-color:#9DB77C;background:#fff;box-shadow:0 0 
 
         <div class="grid-2">
           <section class="card panel lockable" aria-labelledby="goalsH">
-            <div class="card-head"><h3 id="goalsH">Mål</h3><span class="sync" id="syncState" role="status"><span class="pulse" aria-hidden="true"></span><span>Synkas till klientens app</span></span></div>
+            <div class="card-head"><h3 id="goalsH">Mål</h3><span class="sync" id="syncState" role="status"><span class="pulse" aria-hidden="true"></span><span>Simulerad synk</span></span></div>
             <div class="lock-note"><svg class="ico sm"><use href="#i-lock"/></svg><span id="lockGoals">Samarbetet är avslutat. Målen ägs nu av klienten och kan ändras i appen.</span></div>
             <div class="panel-body" id="goalsBody">
               <div class="switch-row"><span id="perDayLbl">Olika mål per veckodag</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="perDayLbl" id="perDay"></button></div>
@@ -830,7 +830,7 @@ textarea:focus{outline:none;border-color:#9DB77C;background:#fff;box-shadow:0 0 
     </div>
 
     <footer class="foot">
-      <span>Makromat Coach · interaktiv demo · all data är påhittad (exempeldata)</span>
+      <span>Makromat Coach · Interaktiv prototyp – exempeldata</span>
       <button type="button" data-action="reset">Återställ demo</button>
     </footer>
   </section>
@@ -1024,7 +1024,7 @@ textarea:focus{outline:none;border-color:#9DB77C;background:#fff;box-shadow:0 0 
         <button class="copy-btn" type="button" id="copyBtn"><svg class="ico sm"><use href="#i-copy"/></svg><span>Kopiera kod</span></button>
       </div>
       <div class="qr" id="qr" role="img" aria-label="Exempel på QR-kod för coachkoden"></div>
-      <div class="qr-cap">Exempel-QR</div>
+      <div class="qr-cap">Exempel – ej skannbar</div>
     </div>
     <div class="link-prev"><svg class="ico sm"><use href="#i-link"/></svg><span>makromat.app/coach/<b id="linkCode">COACH-ANNA</b></span></div>
 
@@ -1094,24 +1094,24 @@ const SEARCH_RESULTS = [
 const m = (time, type, name, cat, method, kcal, p, c, f) => ({ time, type, name, cat, method, kcal, p, c, f });
 function seedClients() {
   return [
-    { id: 'emma', name: 'Emma Lindström', color: '#6E8B4E', goal: 'Viktnedgång', kcal: 1800, protein: 130, streak: 23, histDays: 214, sv: 38, score: 92, lastLog: 0, burned: 310,
+    { id: 'emma', name: 'Emma Lindström', color: '#6E8B4E', goal: 'Viktnedgång', kcal: 1800, protein: 130, streak: 23, histDays: 214, sv: 38, lastLog: 0, burned: 310,
       week: [96, 104, 88, 92, 100, 85], notes: [{ text: 'Grym vecka! Fortsätt prioritera proteinet till frukost.', t: 'Igår 18:12' }],
       meals: [m('07:40', 'Frukost', 'Kvarg med blåbär & granola', 'bowl', 'snabb', 380, 32, 42, 8), m('12:05', 'Lunch', 'Kycklingsallad med quinoa', 'leaf', 'foto', 520, 42, 38, 18), m('15:20', 'Mellanmål', 'Äpple & proteinbar', 'fruit', 'kod', 290, 21, 30, 8)] },
-    { id: 'johan', name: 'Johan Berg', color: '#3E7C78', goal: 'Muskeluppbyggnad', kcal: 3200, protein: 190, streak: 41, histDays: 302, sv: 52, score: 88, lastLog: 0, burned: 540,
+    { id: 'johan', name: 'Johan Berg', color: '#3E7C78', goal: 'Muskeluppbyggnad', kcal: 3200, protein: 190, streak: 41, histDays: 302, sv: 52, lastLog: 0, burned: 540,
       week: [102, 95, 90, 98, 84, 100], notes: [],
       meals: [m('07:05', 'Frukost', 'Havregrynsgröt med whey', 'bowl', 'snabb', 640, 45, 82, 14), m('11:50', 'Lunch', 'Köttfärssås & fullkornspasta', 'meat', 'sok', 860, 52, 98, 26), m('15:00', 'Mellanmål', 'Proteinshake & banan', 'cup', 'snabb', 380, 42, 40, 5)] },
-    { id: 'sara', name: 'Sara Holm', color: '#B5734F', goal: 'Hälsa & balans', kcal: 2000, protein: 110, streak: 9, histDays: 96, sv: 17, score: 76, lastLog: 0, burned: 260,
+    { id: 'sara', name: 'Sara Holm', color: '#B5734F', goal: 'Hälsa & balans', kcal: 2000, protein: 110, streak: 9, histDays: 96, sv: 17, lastLog: 0, burned: 260,
       week: [78, 70, 84, 66, 80, 74], notes: [],
-      meals: [m('08:15', 'Frukost', 'Yoghurt med müsli', 'bowl', 'kod', 340, 14, 48, 9), m('12:40', 'Lunch', 'Vegetarisk linsgryta', 'leaf', 'foto', 480, 22, 60, 14)] },
-    { id: 'marcus', name: 'Marcus Ek', color: '#4F6D8A', goal: 'Deff inför sommar', kcal: 2200, protein: 180, streak: 5, histDays: 61, sv: 12, score: 61, lastLog: 0, burned: 480,
+      meals: [m('08:15', 'Frukost', 'Yoghurt med müsli', 'bowl', 'kod', 340, 14, 48, 9), m('12:40', 'Lunch', 'Vegetarisk linsgryta', 'leaf', 'foto', 480, 30, 60, 14)] },
+    { id: 'marcus', name: 'Marcus Ek', color: '#4F6D8A', goal: 'Deff inför sommar', kcal: 2200, protein: 180, streak: 5, histDays: 61, sv: 12, lastLog: 0, burned: 480,
       week: [62, 55, 70, 48, 66, 58], notes: [],
       meals: [m('06:50', 'Frukost', 'Ägg & rostat bröd', 'egg', 'snabb', 420, 24, 30, 22), m('13:10', 'Lunch', 'Hamburgare med pommes', 'meat', 'foto', 980, 38, 92, 48)] },
-    { id: 'linnea', name: 'Linnéa Nyström', color: '#8A5A83', goal: 'Löpning', kcal: 2600, protein: 120, streak: 17, histDays: 158, sv: 24, score: 90, lastLog: 0, burned: 720,
+    { id: 'linnea', name: 'Linnéa Nyström', color: '#8A5A83', goal: 'Löpning', kcal: 2600, protein: 120, streak: 17, histDays: 158, sv: 24, lastLog: 0, burned: 720,
       week: [94, 100, 86, 108, 92, 97], notes: [],
       meals: [m('06:30', 'Frukost', 'Overnight oats med banan', 'bowl', 'snabb', 520, 22, 84, 12), m('11:45', 'Lunch', 'Laxpasta med spenat', 'fish', 'sok', 690, 40, 78, 22), m('15:40', 'Mellanmål', 'Smoothie & knäckebröd', 'cup', 'foto', 360, 14, 58, 7)] },
-    { id: 'oskar', name: 'Oskar Dahl', color: '#B08A2E', goal: 'Viktnedgång', kcal: 2100, protein: 150, streak: 0, histDays: 44, sv: 6, score: 54, lastLog: 3, burned: 190,
+    { id: 'oskar', name: 'Oskar Dahl', color: '#B08A2E', goal: 'Viktnedgång', kcal: 2100, protein: 150, streak: 0, histDays: 44, sv: 6, lastLog: 3, burned: 190,
       week: [72, 64, 58, 0, 0, 0], notes: [], meals: [] }
-  ].map(c => ({ ...c, ended: false, perDay: false, dayTargets: Array.from({ length: 7 }, () => ({ kcal: c.kcal, protein: c.protein })), editDay: TODAY }));
+  ].map(c => ({ ...c, appMeals: [...c.meals], ended: false, perDay: false, dayTargets: Array.from({ length: 7 }, () => ({ kcal: c.kcal, protein: c.protein })), editDay: TODAY }));
 }
 
 const state = { coach: 'Anna', selected: 'emma', filter: 'all', q: '', theme: 'dark', view: 'portal', tab: 'home', fresh: new Set(), freshNote: false, seq: 0 };
@@ -1124,8 +1124,11 @@ const proteinPct = c => { const t = target(c); return t.protein ? totals(c).p / 
 function status(c) {
   if (c.ended) return { key: 'ended', label: 'Avslutad', cls: 'st-ended' };
   if (c.lastLog >= 3) return { key: 'inactive', label: `Inte loggat på ${c.lastLog} dagar`, cls: 'st-inactive' };
-  if (c.score >= 85) return { key: 'ok', label: 'På mål', cls: 'st-ok' };
-  if (c.score >= 70) return { key: 'under', label: 'Lite under', cls: 'st-under' };
+  // The sample day runs through the afternoon, before dinner.
+  const goal = target(c), total = totals(c);
+  const energy = total.kcal / goal.kcal, protein = total.p / goal.protein;
+  if (energy <= 1.1 && energy >= 0.55 && protein >= 0.6) return { key: 'ok', label: 'På mål', cls: 'st-ok' };
+  if (energy <= 1.1 && energy >= 0.4 && protein >= 0.4) return { key: 'under', label: 'Lite under', cls: 'st-under' };
   return { key: 'focus', label: 'Behöver fokus', cls: 'st-focus' };
 }
 const needsFocus = c => ['focus', 'inactive', 'under'].includes(status(c).key);
@@ -1274,6 +1277,7 @@ function renderWeek(c) {
 }
 
 function renderFeed(c) {
+  $('#feedState').textContent = c.ended ? 'Avslutad' : 'Demo';
   const feed = $('#feed');
   if (c.ended) {
     feed.innerHTML = `<li class="feed-empty" style="display:block">${icon('i-lock')}Delningen är avslutad. Klientens nya måltider syns bara i klientens egen app.</li>`;
@@ -1295,6 +1299,10 @@ function renderFeed(c) {
 }
 
 function renderGoals(c) {
+  clearTimeout(syncTimer);
+  const sync = $('#syncState');
+  sync.classList.remove('busy');
+  sync.lastElementChild.textContent = c.ended ? 'Delning avslutad' : 'Simulerad synk';
   const t = editTarget(c), d = derive(t.kcal);
   $('#perDay').setAttribute('aria-checked', c.perDay);
   const days = $('#days');
@@ -1337,7 +1345,11 @@ function moveThumb(seg) {
 
 /* ---------- app ---------- */
 function renderApp() {
-  const c = sel(), t = target(c), tot = totals(c), d = derive(t.kcal), fn = firstName(c.name);
+  // Only the phone sees meals logged while sharing was off, even after re-sharing.
+  const client = sel();
+  const c = { ...client, meals: client.appMeals };
+  if (c.meals.length && !c.streak) c.streak = 1;
+  const t = target(c), tot = totals(c), d = derive(t.kcal), fn = firstName(c.name);
   $('#app').dataset.theme = state.theme;
   $('#aGreet').textContent = `${greeting()}, ${fn}`;
   const ds = new Date().toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1434,9 +1446,9 @@ function goalChanged(kind) {
   const c = sel();
   pendingChange[kind] = true;
   renderGoals(c); renderDetail(); renderApp(); renderKPIs(); renderClients();
-  const s = $('#syncState'); s.classList.add('busy'); s.lastElementChild.textContent = 'Synkar…';
+  const s = $('#syncState'); s.classList.add('busy'); s.lastElementChild.textContent = 'Simulerar synk…';
   clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => { s.classList.remove('busy'); s.lastElementChild.textContent = 'Sparat live i appen'; }, 450);
+  syncTimer = setTimeout(() => { s.classList.remove('busy'); s.lastElementChild.textContent = 'Simulerad synk'; }, 450);
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     const t = editTarget(c);
@@ -1591,12 +1603,16 @@ function logMeal(src) {
   const c = sel(), now = new Date();
   const uid = ++state.seq;
   const meal = { uid, time: hhmm(now), type: mealTypeNow(), name: src.name, cat: src.cat, method: src.method, kcal: src.kcal, p: src.p, c: src.c, f: src.f };
-  c.meals.push(meal);
-  if (c.lastLog > 0) { c.lastLog = 0; c.streak = 1; c.week = c.week.map((v, i) => v); }
+  c.appMeals.push(meal);
+  if (!c.ended) {
+    c.meals.push(meal);
+    if (c.lastLog > 0) { c.lastLog = 0; c.streak = 1; }
+  }
   state.fresh.clear(); state.fresh.add(uid);
   closeSheet();
   if (state.tab !== 'home' && state.tab !== 'diary') setTab('home');
-  renderAll(true);
+  if (c.ended) renderApp();
+  else renderAll(true);
   pulseEl($('#aStreak'), 'bump');
   snack(`${meal.type} registrerad${c.ended ? '' : ` · ${state.coach} ser det direkt`}`);
   const item = $('#aMeals .a-item.new');
